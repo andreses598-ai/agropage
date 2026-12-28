@@ -416,8 +416,8 @@ ul {
   background-image: linear-gradient(
       to right, 
       rgba(231, 228, 228, 0.95) 0%, 
-      rgba(214, 213, 213, 0.85) 45%, 
-      rgba(172, 168, 168, 0.25) 100%
+      rgba(222, 217, 217, 0.85) 45%, 
+      rgba(232, 219, 219, 0.577) 100%
     ), 
     url('hero-agro.png'); 
   background-size: cover;
@@ -1626,7 +1626,7 @@ body {
   .footer-container { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
 
 
-@media (max-width: 900px) {
+@media (max-width: 900px) {}
   .top-bar { display: none; }
 
   .nav-toggle {
@@ -1689,9 +1689,13 @@ body {
     padding: 0.8rem 1.4rem;
   }
 
-  .hero-title { font-size: 2.4rem; }
-  .cta-red-container { flex-direction: column; text-align: center; }
-  .cta-red-actions { justify-content: center; }
+@media (max-width: 600px) {
+  .hero-title {
+    font-size: 1.85rem;
+    line-height: 1.15;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+  }
 }
 
 @media (max-width: 768px) {
