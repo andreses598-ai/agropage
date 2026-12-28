@@ -11,7 +11,7 @@
   --verde-whatsapp: #25D366;
   --verde-whatsapp-hover: #128C7E;
   --texto-principal: #1F2937;
-  --texto-secundario: #4B5563;
+  --texto-secundario: #4b5563;
   --fondo-blanco: #FFFFFF;
   --fondo-suave: #F9FAFB;
   --borde-suave: #E5E7EB;
@@ -415,9 +415,9 @@ ul {
   position: relative;
   background-image: linear-gradient(
       to right, 
-      rgba(255, 255, 255, 0.95) 0%, 
-      rgba(255, 255, 255, 0.85) 45%, 
-      rgba(255, 255, 255, 0.25) 100%
+      rgba(231, 228, 228, 0.95) 0%, 
+      rgba(214, 213, 213, 0.85) 45%, 
+      rgba(172, 168, 168, 0.25) 100%
     ), 
     url('hero-agro.png'); 
   background-size: cover;
@@ -449,10 +449,16 @@ ul {
 }
 
 .hero-subtitle {
-  font-size: 1.3rem;
-  font-weight: 600;
-  color: var(--texto-principal);
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #000000;
+  opacity: 1;
   margin-bottom: 0.8rem;
+}
+
+.hero-section .hero-subtitle {
+  color: #000000 !important;
+  opacity: 1 !important;
 }
 
 .hero-description {
@@ -487,7 +493,7 @@ ul {
   width: 12px;
   height: 12px;
   border-radius: 50%;
-  background-color: #cbd5e1;
+  background-color: #717376;
   cursor: pointer;
 }
 
@@ -921,7 +927,7 @@ ul {
 }
 
 /* ==========================================================================
-   9. FOOTER ESTRUCTURADO
+9. FOOTER ESTRUCTURADO
    ========================================================================== */
 .footer {
   background-color: var(--azul-corporativo);
@@ -1009,7 +1015,7 @@ ul {
 }
 
 /* ==========================================================================
-   10. MÓDULO Y PÁGINA DE SALES Y CONCENTRADOS (CATÁLOGO)
+10. MÓDULO Y PÁGINA DE SALES (CATÁLOGO)
    ========================================================================== */
 .page-header {
   background-color: var(--azul-corporativo);
@@ -1066,7 +1072,7 @@ ul {
   font-family: var(--fuente-base);
   cursor: pointer;
   transition: all 0.3s ease;
-  box-shadow: 0 2px 5px rgba(0,0,0,0.03);
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.03);
 }
 
 .tab-btn:hover,
@@ -1194,25 +1200,417 @@ ul {
 }
 
 /* ==========================================================================
-   MEDIA QUERIES (RESPONSIVE DESIGN)
+   ESTILOS CENTRO DE CONOCIMIENTO Y AGROAI
    ========================================================================== */
+.knowledge-hero {
+  background-color: #1a2b4c;
+  color: #ffffff;
+  padding: 70px 20px;
+  text-align: center;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.knowledge-hero .hero-content {
+  max-width: 800px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.knowledge-hero h1 {
+  color: #ffffff !important;
+  font-size: 2.8rem;
+  font-weight: 800;
+  margin-bottom: 12px;
+  letter-spacing: 1px;
+}
+
+.knowledge-hero .hero-subtitle,
+.hero-subtitle {
+  color: #e2e8f0 !important;
+  font-size: 1.2rem;
+  font-weight: 300;
+  max-width: 750px;
+  margin: 0 auto;
+  line-height: 1.5;
+  opacity: 0.95;
+}
+
+.knowledge-intro-section {
+  padding: 50px 20px;
+  background-color: #f8fafc;
+}
+
+.intro-text {
+  max-width: 850px;
+  margin: 0 auto;
+  text-align: center;
+  font-size: 1.05rem;
+  line-height: 1.7;
+  color: #475569;
+}
+
+.materials-section {
+  padding: 60px 20px;
+}
+
+.materials-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 30px;
+  margin-top: 40px;
+}
+
+.material-card {
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  background-color: #ffffff;
+  overflow: hidden;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+  transition: transform 0.2s ease;
+}
+
+.material-card:hover {
+  transform: translateY(-5px);
+}
+
+.material-card-header {
+  padding: 20px;
+  background-color: #f7fafc;
+  border-bottom: 1px solid #e2e8f0;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.element-tag {
+  font-weight: bold;
+  color: #ffffff;
+  padding: 6px 12px;
+  border-radius: 4px;
+  font-size: 0.9rem;
+}
+
+.red-tag { background-color: #8b0000; }
+.blue-tag { background-color: #1a2b4c; }
+
+.material-card-header h3 {
+  margin: 0;
+  font-size: 1.2rem;
+  color: #1a2b4c;
+}
+
+.material-card-body {
+  padding: 20px;
+}
+
+.material-card-body h4 {
+  margin: 12px 0 4px 0;
+  font-size: 0.9rem;
+  color: #8b0000;
+  text-transform: uppercase;
+}
+
+.material-card-body p {
+  margin: 0;
+  font-size: 0.95rem;
+  color: #4a5568;
+  line-height: 1.5;
+}
+
+.deficiency-alert {
+  background-color: #fff5f5;
+  border-left: 3px solid #e53e3e;
+  padding: 10px 12px;
+  margin-top: 15px;
+  font-size: 0.88rem;
+  color: #742a2a;
+  border-radius: 0 4px 4px 0;
+}
+
+.knowledge-cta-section {
+  padding: 50px 20px;
+  background-color: #f8fafc;
+}
+
+.cta-box {
+  background-color: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 40px 20px;
+  text-align: center;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.cta-box h2 {
+  color: #1a2b4c;
+  margin-bottom: 10px;
+}
+
+.cta-box p {
+  color: #4a5568;
+  margin-bottom: 20px;
+}
+
+/* Corrección barra superior y menú principal */
+.top-bar,
+.top-bar a,
+.top-bar a:visited {
+  color: #ffffff !important;
+  opacity: 0.9;
+  text-transform: none !important;
+}
+
+.top-bar a:hover {
+  opacity: 1;
+  color: #ffffff !important;
+}
+
+.main-nav ul li a,
+.main-nav ul li a:visited {
+  color: #1a2b4c !important;
+  text-transform: uppercase !important;
+  text-decoration: none !important;
+}
+
+.main-nav ul li a.active,
+.main-nav ul li a.active:visited,
+.main-nav ul li a:hover {
+  color: #8b0000 !important;
+  font-weight: 700 !important;
+}
+
+/* Contenedor y encabezados de AGROAI */
+.ai-consultant-section {
+  padding: 60px 20px;
+  background-color: #f8fafc;
+}
+
+.consultant-header {
+  text-align: center;
+  max-width: 750px;
+  margin: 0 auto 35px auto;
+}
+
+.badge-tech {
+  display: inline-block;
+  background-color: #e2e8f0;
+  color: #1a2b4c;
+  padding: 6px 16px;
+  border-radius: 20px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 12px;
+}
+
+.chat-container-card {
+  max-width: 850px;
+  margin: 0 auto;
+  background: #ffffff;
+  border-radius: 14px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08);
+  border: 1px solid #e2e8f0;
+  overflow: hidden;
+}
+
+.chat-card-top {
+  background-color: #1a2b4c;
+  color: #ffffff;
+  padding: 16px 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 2px solid #8b0000;
+}
+
+.bot-status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.95rem;
+}
+
+.status-dot {
+  height: 10px;
+  width: 10px;
+  background-color: #22c55e;
+  border-radius: 50%;
+  display: inline-block;
+  box-shadow: 0 0 8px rgba(34, 197, 94, 0.6);
+}
+
+.system-note {
+  font-size: 0.85rem;
+  color: #cbd5e1;
+  font-weight: 500;
+}
+
+.chat-messages-area {
+  height: 420px;
+  padding: 24px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  background-color: #f1f5f9;
+}
+
+.message {
+  max-width: 80%;
+  padding: 14px 18px;
+  border-radius: 12px;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  word-wrap: break-word;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.04);
+}
+
+.message.bot {
+  background-color: #ffffff;
+  color: #1a2b4c;
+  align-self: flex-start;
+  border: 1px solid #cbd5e1;
+  border-top-left-radius: 2px;
+}
+
+.message.user {
+  background-color: #8b0000;
+  color: #ffffff;
+  align-self: flex-end;
+  border-top-right-radius: 2px;
+}
+
+.message.loading {
+  background-color: #e2e8f0;
+  color: #64748b;
+  font-style: italic;
+}
+
+.chat-input-box {
+  display: flex;
+  padding: 16px 20px;
+  background-color: #ffffff;
+  border-top: 1px solid #e2e8f0;
+  gap: 12px;
+}
+
+.chat-input-box input {
+  flex: 1;
+  padding: 14px 18px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  outline: none;
+  font-size: 0.95rem;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.chat-input-box input:focus {
+  border-color: #1a2b4c;
+  box-shadow: 0 0 0 3px rgba(26, 43, 76, 0.1);
+}
+
+.btn-send {
+  background-color: #8b0000;
+  color: #ffffff;
+  border: none;
+  padding: 0 24px;
+  border-radius: 8px;
+  font-weight: 700;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.1s ease;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.btn-send:hover {
+  background-color: #6a0000;
+}
+
+.btn-send:active {
+  transform: scale(0.98);
+}
+
+/* Botón flotante de WhatsApp */
+.whatsapp-float {
+  position: fixed;
+  right: 18px;
+  bottom: max(18px, env(safe-area-inset-bottom));
+  z-index: 1000;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border-radius: 999px;
+  background: #25d366;
+  color: #ffffff;
+  font-weight: 600;
+  font-size: 0.9rem;
+  text-decoration: none;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
+  white-space: nowrap;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.whatsapp-float:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.28);
+}
+
+/* ==========================================================================
+   MEDIA QUERIES (RESPONSIVE DESIGN - ORDEN FINAL)
+   ========================================================================== */
+html,
+body {
+  max-width: 100%;
+  overflow-x: clip;
+}
+
 @media (max-width: 1200px) {
   .nav-link { font-size: 0.72rem; }
   .nav-menu ul { gap: 0.6rem; }
   .btn-header-cta { padding: 0.5rem 0.7rem; font-size: 0.7rem; }
 }
+/* Solo en el banner de index.html (agrega class="hero-home" a su <section class="hero-section hero-home">) */
+.hero-section.hero-home {
+  background-color: var(--azul-corporativo);
+  background-image:
+    linear-gradient(
+      to right,
+      rgba(255, 255, 255, 0.72) 0%,
+      rgba(255, 255, 255, 0.35) 55%,
+      rgba(255, 255, 255, 0.08) 100%
+    ),
+    url('hero-agro.png');
+  background-size: cover;
+  background-position: center right;
+  background-repeat: no-repeat;
+}
+
+
 
 @media (max-width: 1024px) {
-  .hero-section {
-    background-image: linear-gradient(
-        to bottom, 
-        rgba(255, 255, 255, 0.92) 0%, 
-        rgba(255, 255, 255, 0.85) 100%
-      ), 
-      url('banner.png');
+  .hero-section.hero-home {
+    background-image:
+      linear-gradient(
+        to bottom,
+        rgba(255, 255, 255, 0.55) 0%,
+        rgba(255, 255, 255, 0.35) 100%
+      ),
+      url('hero-agro.png');
     background-position: center;
   }
 
+  .hero-section.hero-home .hero-subtitle {
+    color: #000000 !important;
+    opacity: 1 !important;
+  }
+}
   .hero-content {
     max-width: 100%;
     text-align: center;
@@ -1226,28 +1624,39 @@ ul {
   .hero-buttons { justify-content: center; }
   .trust-container { grid-template-columns: 1fr; }
   .footer-container { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
-}
+
 
 @media (max-width: 900px) {
   .top-bar { display: none; }
-  .nav-toggle { display: block; }
+
+  .nav-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
 
   .nav-menu {
+    display: none;
     position: fixed;
     top: 75px;
-    right: -100%;
+    left: 0;
+    right: 0;
     width: 100%;
     height: calc(100vh - 75px);
     background-color: var(--fondo-blanco);
-    transition: right 0.3s ease-in-out;
-    display: flex;
     flex-direction: column;
-    justify-content: center;
+    justify-content: flex-start;
     align-items: center;
+    padding: 2rem 1.5rem 6rem;
     overflow-y: auto;
+    z-index: 1001;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.14);
   }
 
-  .nav-menu.active { right: 0; }
+  .nav-menu.active,
+  .nav-menu.is-open {
+    display: flex;
+  }
 
   .nav-menu ul {
     flex-direction: column;
@@ -1290,431 +1699,6 @@ ul {
   .catalog-tabs { flex-direction: column; align-items: stretch; }
   .tab-btn { text-align: center; }
 }
-/* ==========================================
-   ESTILOS CENTRO DE CONOCIMIENTO
-   ========================================== */
-
-.knowledge-hero {
-    background-color: #1a2b4c; /* El fondo azul oscuro actual */
-    color: #ffffff;            /* Hace que los textos secundarios hereden blanco */
-    padding: 70px 20px;
-    text-align: center;
-}
-
-/* Título principal */
-.knowledge-hero h1 {
-    color: #ffffff !important; /* Fuerza el color blanco */
-    font-size: 2.5rem;
-    font-weight: 700;
-    margin-bottom: 12px;
-}
-
-/* Subtítulo */
-.knowledge-hero .hero-subtitle {
-    color: #e2e8f0 !important; /* Blanco suave / gris claro para que sea legible */
-    font-size: 1.15rem;
-    max-width: 750px;
-    margin: 0 auto;
-    line-height: 1.5;
-}
-
-.hero-subtitle {
-    font-size: 1.1rem;
-    max-width: 700px;
-    margin: 0 auto;
-    opacity: 0.9;
-}
-
-.knowledge-intro-section {
-    padding: 50px 20px;
-    background-color: #f8fafc;
-}
-
-.intro-text {
-    max-width: 850px;
-    margin: 0 auto;
-    text-align: center;
-    font-size: 1.05rem;
-    line-height: 1.7;
-    color: #4a5568;
-}
-
-.materials-section {
-    padding: 60px 20px;
-}
-
-.materials-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-    gap: 30px;
-    margin-top: 40px;
-}
-
-.material-card {
-    border: 1px solid #e2e8f0;
-    border-radius: 8px;
-    background-color: #ffffff;
-    overflow: hidden;
-    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
-    transition: transform 0.2s ease;
-}
-
-.material-card:hover {
-    transform: translateY(-5px);
-}
-
-.material-card-header {
-    padding: 20px;
-    background-color: #f7fafc;
-    border-bottom: 1px solid #e2e8f0;
-    display: flex;
-    align-items: center;
-    gap: 15px;
-}
-
-.element-tag {
-    font-weight: bold;
-    color: #ffffff;
-    padding: 6px 12px;
-    border-radius: 4px;
-    font-size: 0.9rem;
-}
-
-.red-tag { background-color: #8b0000; }
-.blue-tag { background-color: #1a2b4c; }
-
-.material-card-header h3 {
-    margin: 0;
-    font-size: 1.2rem;
-    color: #1a2b4c;
-}
-
-.material-card-body {
-    padding: 20px;
-}
-
-.material-card-body h4 {
-    margin: 12px 0 4px 0;
-    font-size: 0.9rem;
-    color: #8b0000;
-    text-transform: uppercase;
-}
-
-.material-card-body p {
-    margin: 0;
-    font-size: 0.95rem;
-    color: #4a5568;
-    line-height: 1.5;
-}
-
-.deficiency-alert {
-    background-color: #fff5f5;
-    border-left: 3px solid #e53e3e;
-    padding: 10px 12px;
-    margin-top: 15px;
-    font-size: 0.88rem;
-    color: #742a2a;
-    border-radius: 0 4px 4px 0;
-}
-
-.knowledge-cta-section {
-    padding: 50px 20px;
-    background-color: #f8fafc;
-}
-
-.cta-box {
-    background-color: #ffffff;
-    border: 1px solid #e2e8f0;
-    border-radius: 8px;
-    padding: 40px 20px;
-    text-align: center;
-    max-width: 800px;
-    margin: 0 auto;
-}
-
-.cta-box h2 {
-    color: #1a2b4c;
-    margin-bottom: 10px;
-}
-
-.cta-box p {
-    color: #4a5568;
-    margin-bottom: 20px;
-}
-
-/* ==========================================
-   1. CORRECCIÓN BARRA SUPERIOR (TOP-BAR)
-   ========================================== */
-.top-bar, 
-.top-bar a, 
-.top-bar a:visited {
-    color: #ffffff !important; /* Fuerza los textos y links a blanco */
-    opacity: 0.9;
-    text-transform: none !important;
-}
-
-.top-bar a:hover {
-    opacity: 1;
-    color: #ffffff !important;
-}
-
-/* ==========================================
-   2. CORRECCIÓN NAVEGACIÓN PRINCIPAL (MENÚ)
-   ========================================== */
-/* Aplica SOLO a los enlaces del menú principal */
-.main-nav ul li a,
-.main-nav ul li a:visited {
-    color: #1a2b4c !important; /* Azul oscuro estándar del menú */
-    text-transform: uppercase !important;
-    text-decoration: none !important;
-}
-
-/* Estado ACTIVO (Página actual: Conocimiento) */
-.main-nav ul li a.active,
-.main-nav ul li a.active:visited {
-    color: #8b0000 !important; /* Rojo corporativo */
-    font-weight: 700 !important;
-}
-
-/* Hover en el menú */
-.main-nav ul li a:hover {
-    color: #8b0000 !important;
-}
-
-/* ==========================================
-   1. CENTRADO Y ESTILO DEL HERO
-   ========================================== */
-.knowledge-hero {
-    background-color: #1a2b4c;
-    padding: 70px 20px;
-    text-align: center;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-}
-
-.knowledge-hero .hero-content {
-    max-width: 800px;
-    margin: 0 auto;
-    text-align: center;
-}
-
-.knowledge-hero h1 {
-    color: #ffffff;
-    font-size: 2.8rem;
-    font-weight: 800;
-    margin-bottom: 12px;
-    letter-spacing: 1px;
-}
-
-.knowledge-hero .hero-subtitle {
-    color: #e2e8f0;
-    font-size: 1.2rem;
-    font-weight: 300;
-    line-height: 1.5;
-}
-
-/* ==========================================
-   2. CONTENEDOR Y ENCABEZADOS DE AGROAI
-   ========================================== */
-.ai-consultant-section {
-    padding: 60px 20px;
-    background-color: #f8fafc;
-}
-
-.consultant-header {
-    text-align: center;
-    max-width: 750px;
-    margin: 0 auto 35px auto;
-}
-
-.badge-tech {
-    display: inline-block;
-    background-color: #e2e8f0;
-    color: #1a2b4c;
-    padding: 6px 16px;
-    border-radius: 20px;
-    font-size: 0.82rem;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
-    margin-bottom: 12px;
-}
-
-.section-title-center {
-    text-align: center;
-    color: #1a2b4c;
-    font-size: 1.8rem;
-    font-weight: 700;
-    margin-bottom: 12px;
-}
-
-.intro-text {
-    text-align: center;
-    color: #475569;
-    font-size: 1rem;
-    line-height: 1.6;
-}
-
-/* ==========================================
-   3. DISEÑO DE LA TARJETA DEL CHAT
-   ========================================== */
-.chat-container-card {
-    max-width: 850px;
-    margin: 0 auto;
-    background: #ffffff;
-    border-radius: 14px;
-    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08);
-    border: 1px solid #e2e8f0;
-    overflow: hidden;
-}
-
-.chat-card-top {
-    background-color: #1a2b4c;
-    color: #ffffff;
-    padding: 16px 24px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    border-bottom: 2px solid #8b0000; /* Línea acento en rojo corporativo */
-}
-
-.bot-status {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    font-size: 0.95rem;
-}
-
-.status-dot {
-    height: 10px;
-    width: 10px;
-    background-color: #22c55e; /* Indicador verde de conexión */
-    border-radius: 50%;
-    display: inline-block;
-    box-shadow: 0 0 8px rgba(34, 197, 94, 0.6);
-}
-
-.system-note {
-    font-size: 0.85rem;
-    color: #cbd5e1;
-    font-weight: 500;
-}
-
-/* ÁREA DE MENSAJES */
-.chat-messages-area {
-    height: 420px;
-    padding: 24px;
-    overflow-y: auto;
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
-    background-color: #f1f5f9;
-}
-
-/* BURBUJAS DE DIÁLOGO */
-.message {
-    max-width: 80%;
-    padding: 14px 18px;
-    border-radius: 12px;
-    font-size: 0.95rem;
-    line-height: 1.5;
-    word-wrap: break-word;
-    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.04);
-}
-
-.message.bot {
-    background-color: #ffffff;
-    color: #1a2b4c;
-    align-self: flex-start;
-    border: 1px solid #cbd5e1;
-    border-top-left-radius: 2px;
-}
-
-.message.user {
-    background-color: #8b0000; /* Fondo rojo para el usuario */
-    color: #ffffff;
-    align-self: flex-end;
-    border-top-right-radius: 2px;
-}
-
-.message.loading {
-    background-color: #e2e8f0;
-    color: #64748b;
-    font-style: italic;
-}
-
-/* ÁREA DE ENTRADA (INPUT) */
-.chat-input-box {
-    display: flex;
-    padding: 16px 20px;
-    background-color: #ffffff;
-    border-top: 1px solid #e2e8f0;
-    gap: 12px;
-}
-
-.chat-input-box input {
-    flex: 1;
-    padding: 14px 18px;
-    border: 1px solid #cbd5e1;
-    border-radius: 8px;
-    outline: none;
-    font-size: 0.95rem;
-    transition: border-color 0.2s ease, box-shadow 0.2s ease;
-}
-
-.chat-input-box input:focus {
-    border-color: #1a2b4c;
-    box-shadow: 0 0 0 3px rgba(26, 43, 76, 0.1);
-}
-
-.btn-send {
-    background-color: #8b0000;
-    color: #ffffff;
-    border: none;
-    padding: 0 24px;
-    border-radius: 8px;
-    font-weight: 700;
-    font-size: 0.9rem;
-    cursor: pointer;
-    transition: background-color 0.2s ease, transform 0.1s ease;
-    display: flex;
-    align-items: center;
-    gap: 6px;
-}
-
-.btn-send:hover {
-    background-color: #6a0000;
-}
-
-.btn-send:active {
-    transform: scale(0.98);
-}
-
-.whatsapp-float {
-  position: fixed;
-  right: 18px;
-  bottom: max(18px, env(safe-area-inset-bottom));
-  z-index: 1000;
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 10px 16px;
-  border-radius: 999px;
-  background: #25d366;
-  color: #ffffff;
-  font-weight: 600;
-  font-size: 0.9rem;
-  text-decoration: none;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
-  white-space: nowrap;
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
-}
-
-.whatsapp-float:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.28);
-}
 
 @media (max-width: 600px) {
   .whatsapp-float {
@@ -1726,4 +1710,39 @@ ul {
   .footer {
     padding-bottom: 84px;
   }
+
+  .ai-consultant-section {
+    padding-bottom: 96px;
+  }
+}
+.hero-nosotros {
+  position: relative;
+}
+
+.hero-nosotros {
+  position: relative;
+  background-color: var(--fondo-blanco);
+  background-image:
+    linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.88) 0%,
+      rgba(255, 255, 255, 0.72) 55%,
+      rgba(255, 255, 255, 0.35) 100%
+    ),
+    url('nosotros-banner.png'); /* o hero-agro.png si reutilizas la misma */
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.hero-nosotros .hero-container {
+  position: relative;
+  z-index: 1;
+}
+
+.hero-nosotros .hero-subtitle {
+  color: #000000 !important;
+  opacity: 1 !important;
+  font-weight: 600;
+  margin-bottom: 0;
 }

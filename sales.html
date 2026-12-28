@@ -66,12 +66,6 @@
           
           <li class="dropdown">
             <a href="sales.html" class="nav-link active">SALES ▾</a>
-            <ul class="dropdown-menu">
-              <li><a href="sales.html?cat=sales">Sal Tradicional</a></li>
-              <li><a href="sales.html?cat=sales">Sal Especializada</a></li>
-              <li><a href="sales.html?cat=textiles">Sal Industrial y Ganadera</a></li>
-              <li><a href="sales.html?cat=consumo">Sal para Consumo Humano</a></li>
-            </ul>
           </li>
 
           <li><a href="conocimiento.html" class="nav-link">CONOCIMIENTO</a></li>
@@ -871,16 +865,31 @@
       }
     });
 
-    // Menú hamburguesa mobile
-    const toggleBtn = id => document.getElementById(id);
-    const navToggle = toggleBtn('nav-toggle');
-    const navMenu = toggleBtn('nav-menu');
+      <!-- SCRIPT DE NAVEGACIÓN MÓVIL -->
+  
+        document.addEventListener('DOMContentLoaded', () => {
+            const navToggle = document.getElementById('nav-toggle');
+            const navMenu = document.getElementById('navMenu');
+            const navLinks = document.querySelectorAll('.nav-link');
 
-    if (navToggle) {
-      navToggle.addEventListener('click', () => {
-        navMenu.classList.toggle('active');
-      });
-    }
+            if (navToggle && navMenu) {
+                navToggle.addEventListener('click', () => {
+                    const isActive = navMenu.classList.toggle('active');
+                    navToggle.classList.toggle('active', isActive);
+                    navToggle.setAttribute('aria-expanded', String(isActive));
+                });
+
+                navLinks.forEach(link => {
+                    link.addEventListener('click', () => {
+                        if (navMenu.classList.contains('active')) {
+                            navMenu.classList.remove('active');
+                            navToggle.classList.remove('active');
+                            navToggle.setAttribute('aria-expanded', 'false');
+                        }
+                    });
+                });
+            }
+        });
   </script>
   <script>
 // 1. FUNCIÓN PRINCIPAL DE FILTRADO
@@ -938,6 +947,8 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     }
 });
+
 </script>
+  
 </body>
 </html>
