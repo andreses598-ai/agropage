@@ -1210,31 +1210,41 @@ ul {
   display: flex;
   justify-content: center;
   align-items: center;
+  width: 100%;
+  box-sizing: border-box;
+  overflow: hidden;
 }
 
 .knowledge-hero .hero-content {
   max-width: 800px;
+  width: 100%;
+  min-width: 0;
   margin: 0 auto;
   text-align: center;
 }
 
 .knowledge-hero h1 {
   color: #ffffff !important;
-  font-size: 2.5rem;
+  font-size: clamp(1.5rem, 6.5vw, 2.5rem);
   font-weight: 800;
   margin-bottom: 12px;
-  letter-spacing: 1px;
+  letter-spacing: 0.5px;
+  line-height: 1.15;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  word-break: break-word;
 }
 
 .knowledge-hero .hero-subtitle,
 .hero-subtitle {
   color: #e2e8f0 !important;
-  font-size: 1.2rem;
+  font-size: clamp(0.95rem, 3.8vw, 1.2rem);
   font-weight: 300;
   max-width: 750px;
   margin: 0 auto;
   line-height: 1.5;
   opacity: 0.95;
+  overflow-wrap: anywhere;
 }
 
 .knowledge-intro-section {
@@ -1749,4 +1759,14 @@ body {
   opacity: 1 !important;
   font-weight: 600;
   margin-bottom: 0;
+}
+@media (max-width: 600px) {
+  .knowledge-hero {
+    padding: 48px 16px;
+  }
+
+  .knowledge-hero h1 {
+    font-size: 1.55rem !important;
+    letter-spacing: 0.2px;
+  }
 }
