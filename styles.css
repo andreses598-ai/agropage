@@ -334,7 +334,6 @@ ul {
   fill: currentColor;
   flex-shrink: 0;
 }
-
 /* Botón Hamburguesa para Mobile */
 .nav-toggle {
   display: none;
@@ -342,6 +341,7 @@ ul {
   border: none;
   cursor: pointer;
   padding: 0.5rem;
+  z-index: 1002;
 }
 
 .hamburger {
@@ -350,19 +350,63 @@ ul {
   width: 25px;
   height: 3px;
   background-color: var(--texto-principal);
+  transition: background-color 0.2s ease;
 }
 
-.hamburger::before, 
+.hamburger::before,
 .hamburger::after {
   content: '';
   position: absolute;
   width: 25px;
   height: 3px;
   background-color: var(--texto-principal);
+  left: 0;
+  transition: transform 0.25s ease, top 0.25s ease;
 }
 
-.hamburger::before { top: -8px; left: 0; }
-.hamburger::after { top: 8px; left: 0; }
+.hamburger::before { top: -8px; }
+.hamburger::after { top: 8px; }
+
+/* Animación a "X" cuando el menú está abierto */
+.nav-toggle.active .hamburger {
+  background-color: transparent;
+}
+
+.nav-toggle.active .hamburger::before {
+  top: 0;
+  transform: rotate(45deg);
+}
+
+.nav-toggle.active .hamburger::after {
+  top: 0;
+  transform: rotate(-45deg);
+}
+
+/* Activación en pantallas móviles / tablets */
+@media (max-width: 960px) {
+  .nav-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .nav-menu {
+    display: none;
+    position: fixed;
+    top: var(--navbar-height, 72px);
+    left: 0;
+    right: 0;
+    background: #ffffff;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.14);
+    z-index: 1001;
+    padding: 16px 20px;
+  }
+
+  .nav-menu.active,
+  .nav-menu.is-open {
+    display: block;
+  }
+}
 
 /* ==========================================================================
    3. HERO BANNER PRINCIPAL
@@ -1645,4 +1689,41 @@ ul {
 
 .btn-send:active {
     transform: scale(0.98);
+}
+
+.whatsapp-float {
+  position: fixed;
+  right: 18px;
+  bottom: max(18px, env(safe-area-inset-bottom));
+  z-index: 1000;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border-radius: 999px;
+  background: #25d366;
+  color: #ffffff;
+  font-weight: 600;
+  font-size: 0.9rem;
+  text-decoration: none;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
+  white-space: nowrap;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.whatsapp-float:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.28);
+}
+
+@media (max-width: 600px) {
+  .whatsapp-float {
+    padding: 9px 13px;
+    font-size: 0.82rem;
+    right: 12px;
+  }
+
+  .footer {
+    padding-bottom: 84px;
+  }
 }
