@@ -1,7 +1,7 @@
 // ==========================================
 // CONFIGURACIÓN Y CONSTANTES
 // ==========================================
-const BACKEND_URL = 'http://localhost:3000/api/chat';
+const BACKEND_URL = 'https://agroback-zf8i.onrender.com';
 
 // Historial local de la conversación estructurado para Gemini
 let conversationHistory = [];
