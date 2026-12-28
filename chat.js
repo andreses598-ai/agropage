@@ -2,6 +2,7 @@
 // CONFIGURACIÓN Y CONSTANTES
 // ==========================================
 const BACKEND_URL = 'https://agroback-zf8i.onrender.com';
+const CHAT_ENDPOINT = `${BACKEND_URL}/api/chat`;
 
 // Historial local de la conversación estructurado para Gemini
 let conversationHistory = [];
@@ -48,8 +49,7 @@ async function handleSendMessage() {
     const loadingMessage = appendMessage('AGROAI está analizando tu consulta...', 'loading');
 
     try {
-        // Enviamos la propiedad 'conversationHistory' que el backend está esperando exactamente
-        const response = await fetch(BACKEND_URL, {
+        const response = await fetch(CHAT_ENDPOINT, {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json'
@@ -62,15 +62,13 @@ async function handleSendMessage() {
 
         if (response.ok && data.reply) {
             const botReply = data.reply;
-            
+
             appendMessage(botReply, 'bot');
 
-            // Añadimos la respuesta del bot al historial local
             conversationHistory.push({
                 role: "model",
                 parts: [{ text: botReply }]
             });
-
         } else {
             console.error('Detalle del error del servidor:', data);
             appendMessage(data.error || 'Error al procesar la solicitud en el servidor.', 'bot');
